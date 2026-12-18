@@ -1,0 +1,11 @@
+import pandas as pd, matplotlib; matplotlib.use("Agg")
+import matplotlib.pyplot as plt
+df = pd.read_csv("data/transactions.csv")
+print("shape", df.shape, "missing", int(df.isnull().sum().sum()), "duplicates", int(df.duplicated().sum()))
+df = df.drop_duplicates()
+print(df.is_fraud.value_counts().to_dict())
+print(df.groupby("is_fraud")[["amount","transactions_last_hour","is_new_device"]].mean())
+print("night", df[df.hour < 5].is_fraud.mean(), "day", df[df.hour >= 5].is_fraud.mean())
+df.is_fraud.value_counts().plot(kind="bar", title="Genuine (0) vs fraud (1)"); plt.savefig("charts/distribution.png"); plt.close()
+df.boxplot(column="amount", by="is_fraud"); plt.yscale("log"); plt.savefig("charts/amount.png"); plt.close()
+df.groupby("hour").is_fraud.mean().plot(kind="bar", title="Fraud rate by hour"); plt.savefig("charts/hour.png"); plt.close()
