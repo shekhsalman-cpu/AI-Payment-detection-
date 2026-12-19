@@ -65,8 +65,10 @@ streamlit run app.py            # terminal 2
 ```
 
 ## 17. Project Screenshots
-Add the screenshots to a `screenshots/` folder and list them here:
+Dashboard after three test payments (one LOW, one MEDIUM, one HIGH with an open alert):
 
-![API docs](screenshots/api_docs.png)
 ![Dashboard with an alert](screenshots/dashboard.png)
+
+Automated tests (17 passed):
+
 ![Test results](screenshots/pytest.png)
