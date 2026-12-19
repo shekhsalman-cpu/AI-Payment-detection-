@@ -67,8 +67,9 @@ streamlit run app.py            # terminal 2
 ## 17. Project Screenshots
 Dashboard after three test payments (one LOW, one MEDIUM, one HIGH with an open alert):
 
-![Dashboard with an alert](screenshots/dashboard.png)
+![Dashboard with an alert](dashboard.png)
+
+![Test results](pytest.png)
 
 Automated tests (17 passed):
 
-![Test results](screenshots/pytest.png)
