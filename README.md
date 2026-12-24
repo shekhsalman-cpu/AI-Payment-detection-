@@ -32,10 +32,18 @@ Test set, threshold 0.5.
 Logistic Regression finds 45 of 69 frauds but flags 1,021 payments, so precision is low. Random Forest has higher accuracy but finds only 4 frauds.
 
 ## 9. Risk Scoring
-Score = model probability x 100. 0-29 LOW (ALLOW_SIMULATION), 30-69 MEDIUM (STEP_UP_VERIFICATION), 70-100 HIGH (FLAG_FOR_REVIEW). These are prototype thresholds, not industry standards. The score is a rank, not the real probability of fraud. Values outside 0 to 100, None and text are rejected.
+The model returns an output between 0 and 1. Because class weights are used, it is not a calibrated probability of fraud. It is multiplied by 100 and rounded to give the risk-ranking score (0 to 100), which is read only as a rank.
+
+| Band | Risk score | Action |
+|---|---|---|
+| LOW | 0-29 | ALLOW_SIMULATION (allow) |
+| MEDIUM | 30-69 | STEP_UP_VERIFICATION (extra verification) |
+| HIGH | 70-100 | FLAG_FOR_REVIEW (review and alert) |
+
+These are prototype thresholds, not industry standards. Values outside 0 to 100, None and text are rejected.
 
 ## 10. API
-`GET /health` returns `{"status": "ok"}`. `POST /predict` takes `transaction_id`, `amount`, `hour`, `is_new_device`, `transactions_last_hour`, `location_changed` and `previous_failed_attempts`, and returns the risk score, level and action. Invalid input returns 422, a reused ID with different details returns 409, and a missing model returns 503. Interactive docs are at `http://127.0.0.1:8000/docs`.
+`GET /health` returns `{"status": "ok"}`. `POST /predict` takes `transaction_id`, `amount`, `hour`, `is_new_device`, `transactions_last_hour`, `location_changed` and `previous_failed_attempts`, and returns the risk-ranking score, level and action. Invalid input returns 422, a reused ID with different details returns 409, and a missing model returns 503. Interactive docs are at `http://127.0.0.1:8000/docs`.
 
 ## 11. Database
 SQLite file `fraud.db`, created on first use. The `transactions` table stores ID, amount, score, level, action, model version and time. The `alerts` table stores alert ID, transaction ID, score, status (OPEN) and reason. A repeated ID with identical details returns the stored result and creates no second record.
@@ -47,10 +55,10 @@ Streamlit app (`app.py`) with a transaction form, an Analyze Transaction button 
 `python -m pytest -v` runs 17 tests: risk score boundaries (0, 29, 30, 69, 70, 99, 100), invalid scores, low and high risk requests with record and alert creation, input validation, duplicate handling and a missing model file.
 
 ## 14. Limitations
-Synthetic data, so results say little about real fraud. Logistic Regression has a built-in advantage because the data is logistic. Only 69 fraud cases in the test set. No separate validation set and no hyperparameter tuning. Probabilities are not calibrated. No authentication, encryption, load testing, monitoring or drift detection. Alerts cannot be closed in the dashboard.
+Synthetic data, so results say little about real fraud. Logistic Regression has a built-in advantage because the data is logistic. Only 69 fraud cases in the test set. No separate validation set and no hyperparameter tuning. Model outputs are not calibrated. No authentication, encryption, load testing, monitoring or drift detection. Alerts cannot be closed in the dashboard.
 
 ## 15. Future Enhancements
-Real or realistically simulated data with timestamps and a time-based split, threshold choice from business costs, probability calibration, tuned models including gradient boosting, API authentication and monitoring, and an alert case management screen.
+Real or realistically simulated data with timestamps and a time-based split, threshold choice from business costs, calibration of the model output, tuned models including gradient boosting, API authentication and monitoring, and an alert case management screen.
 
 ## 16. How to Run
 ```
@@ -69,7 +77,6 @@ Dashboard after three test payments (one LOW, one MEDIUM, one HIGH with an open 
 
 ![Dashboard with an alert](dashboard.png)
 
-![Test results](pytest.png)
-
 Automated tests (17 passed):
 
+![Test results](pytest.png)
