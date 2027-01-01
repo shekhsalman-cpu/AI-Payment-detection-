@@ -73,10 +73,13 @@ streamlit run app.py            # terminal 2
 ```
 
 ## 17. Project Screenshots
-Dashboard after three test payments (one LOW, one MEDIUM, one HIGH with an open alert):
+Dashboard after five test payments (LOW, MEDIUM and HIGH, with one open alert):
+<img width="578" height="915" alt="Screenshot 2027-01-01 164538" src="https://github.com/user-attachments/assets/e4910647-ad43-4fc6-b8bf-8f477ae9c6ec" />
+<img width="500" height="816" alt="Screenshot 2027-01-01 164727" src="https://github.com/user-attachments/assets/377d08b2-2e57-41d4-87eb-84e0b4f567dc" />
+<img width="520" height="847" alt="Screenshot 2027-01-01 164914" src="https://github.com/user-attachments/assets/917f7e1e-f7d6-4ed3-8822-aa090e5e39e1" />
 
-![Dashboard with an alert](dashboard.png)
 
 Automated tests (17 passed):
 
-![Test results](pytest.png)
+<img width="1885" height="671" alt="Screenshot 2027-01-01 165152" src="https://github.com/user-attachments/assets/70e6ca4f-9ba5-4f04-afff-638778245da0" />
+
